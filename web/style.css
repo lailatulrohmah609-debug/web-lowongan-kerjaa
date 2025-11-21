@@ -1,0 +1,472 @@
+/* Gaya Umum dan Font */
+:root {
+    --primary-color: #007bff; /* Biru */
+    --secondary-color: #ffc107; /* Kuning */
+    --background-color: #f4f7f6; /* Abu-abu terang */
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --sidebar-width: 250px;
+    --sidebar-width-collapsed: 60px;
+    --search-bar-height: 60px; /* Tinggi Search Bar Baru */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    /* Perubahan padding-top agar ada ruang untuk Header (70px) + Search Bar (60px) */
+    padding-top: calc(70px + var(--search-bar-height)); 
+    transition: all 0.3s ease-in-out; 
+}
+
+/* --- NAV BAR ATAS (HEADER) --- */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.top-nav .nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s ease;
+    position: relative; 
+    overflow: hidden;
+}
+
+.top-nav .nav-link:hover {
+    transform: translateY(-2px); 
+}
+
+.top-nav .nav-link:hover, .top-nav .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Efek underscore saat hover/active */
+.top-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--secondary-color);
+    transform: translateX(-100%); 
+    transition: transform 0.3s ease-out;
+}
+
+.top-nav .nav-link:hover::after,
+.top-nav .nav-link.active::after {
+    transform: translateX(0);
+}
+
+
+/* --- SEARCH BAR BARU --- */
+#search-bar {
+    position: fixed;
+    top: 70px; /* Di bawah Header */
+    left: 0;
+    width: 100%;
+    height: var(--search-bar-height);
+    background-color: #e9ecef; /* Abu-abu terang untuk latar belakang */
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    z-index: 999;
+}
+
+#job-search-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px 0 0 6px; /* Sudut kiri membulat */
+    font-size: 1em;
+    height: 80%; /* Disesuaikan agar tidak terlalu penuh */
+    margin-right: -1px; /* Menggabungkan dengan tombol */
+}
+
+#search-button {
+    border-radius: 0 6px 6px 0; /* Sudut kanan membulat */
+    padding: 10px 20px;
+    height: 80%; /* Disesuaikan agar sama dengan input */
+}
+
+
+/* --- CONTAINER UTAMA --- */
+#main-container {
+    display: flex;
+    min-height: calc(100vh - 70px - var(--search-bar-height)); /* Tinggi Container menyesuaikan Header & Search Bar */
+}
+
+/* --- NAV BAR KIRI (SIDEBAR) --- */
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: #343a40; 
+    color: white;
+    padding: 20px 15px;
+    position: sticky; 
+    top: calc(70px + var(--search-bar-height)); /* Mulai di bawah Search Bar */
+    height: calc(100vh - 70px - var(--search-bar-height));
+    overflow-y: auto;
+    transition: width 0.3s ease-in-out, padding 0.3s ease-in-out;
+    flex-shrink: 0;
+}
+
+/* Sidebar Collapsed State (Gaya tetap sama) */
+#sidebar.collapsed {
+    width: var(--sidebar-width-collapsed);
+    padding: 15px 10px;
+}
+
+#sidebar.collapsed .sidebar-header h4 {
+    display: none;
+}
+
+#sidebar.collapsed .profile-avatar {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+}
+
+#sidebar.collapsed .sidebar-link {
+    justify-content: center;
+}
+
+#sidebar.collapsed .sidebar-link i {
+    margin-right: 0 !important;
+}
+
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #495057;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.sidebar-nav {
+    margin-top: 20px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    color: #ced4da;
+    text-decoration: none;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    white-space: nowrap;
+}
+
+.sidebar-link i {
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Link Kelola Lowongan (Tersembunyi secara default) */
+.hidden-admin-link {
+    display: none;
+    /* Tambahkan gaya khusus untuk admin jika ingin menonjol */
+    background-color: #38761d;
+}
+.hidden-admin-link:hover {
+    background-color: #5d983e;
+    color: white;
+}
+
+
+/* Tombol Toggle Sidebar */
+#toggle-sidebar-btn {
+    position: absolute;
+    right: -15px;
+    top: 10px;
+    background-color: var(--secondary-color);
+    color: #333;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+#sidebar.collapsed #toggle-sidebar-btn i {
+    transform: rotate(180deg);
+}
+
+
+/* --- KONTEN UTAMA (DASHBOARD) --- */
+#content-area {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: var(--background-color);
+}
+
+/* Job Listing Cards (Kartu Lowongan - Gaya tetap sama) */
+.job-listing {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px); 
+    animation: fadeInSlideUp 0.6s ease-out forwards;
+}
+
+.job-listing:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Perbaikan Layout: Menggunakan Block Flow */
+.job-details {
+    display: block; /* Mengganti display: grid */
+    gap: 0;
+}
+
+/* Job Header */
+.job-header {
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Keyframes untuk animasi fadeInSlideUp */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- DESAIN SPESIFIK UNTUK SETIAP LOWONGAN (Gaya tetap sama) --- */
+
+/* 1. Tech Global Indonesia */
+#job-tech, .job-listing[data-company="tech"] {
+    border-left: 8px solid #5a5796;
+    background: linear-gradient(145deg, #ffffff, #f0f0ff);
+}
+#job-tech .job-header h2, .job-listing[data-company="tech"] .job-header h2 {
+    color: #5a5796;
+}
+#job-tech .company-tag, .job-listing[data-company="tech"] .company-tag {
+    background-color: #5a5796;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* 2. Creative Studio ID */
+#job-creative, .job-listing[data-company="creative"] {
+    border-left: 8px solid #28a745;
+    background: linear-gradient(145deg, #ffffff, #f0fff0);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.15); /* Shadow Hijau */
+}
+#job-creative .job-header h2, .job-listing[data-company="creative"] .job-header h2 {
+    color: #28a745;
+    border-bottom-color: #28a745;
+}
+#job-creative .company-tag, .job-listing[data-company="creative"] .company-tag {
+    background-color: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* 3. Startup Muda Jaya */
+#job-startup, .job-listing[data-company="startup"] {
+    border-left: 8px solid #ff9900;
+    background: linear-gradient(145deg, #ffffff, #fffdf0);
+    box-shadow: 0 6px 15px rgba(255, 153, 0, 0.15); /* Shadow Oranye */
+}
+#job-startup .job-header h2, .job-listing[data-company="startup"] .job-header h2 {
+    color: #ff9900;
+    border-bottom-color: #ff9900;
+}
+#job-startup .company-tag, .job-listing[data-company="startup"] .company-tag {
+    background-color: #ff9900;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+
+/* Detail Lowongan (Gaya tetap sama) */
+.poster-container {
+    margin-bottom: 20px;
+}
+
+.requirements, .application-actions, .company-info {
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+
+/* Tombol (General - Gaya tetap sama) */
+.btn {
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn:hover {
+    opacity: 0.95;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Efek ripple / splash saat diklik */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease-out, height 0.4s ease-out, opacity 0.4s ease-out;
+    z-index: -1;
+}
+
+.btn:active::before {
+    width: 200%;
+    height: 200%;
+    opacity: 1;
+    transition: 0s; 
+}
+
+
+/* Komentar & Formulir */
+.comment-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.hidden-section {
+    display: none;
+}
+
+/* Animasi untuk input/textarea focus */
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+
+/* --- Modal (Login - Gaya tetap sama) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); 
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; 
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%; 
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transform: scale(0.9); 
+    animation: scaleIn 0.3s ease-out forwards;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}

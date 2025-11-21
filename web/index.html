@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobSeeker - Portal Lowongan Kerja Keren</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        .settings-page {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        .settings-page input, .settings-page textarea, .settings-page select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .settings-page label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+        .form-check { margin-bottom: 10px; }
+        .form-check input { width: auto; margin-right: 10px; display: inline; }
+        .profile-editor { display: flex; gap: 30px; align-items: flex-start; }
+        .profile-avatar-large img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #007bff; }
+        .application-status-card { padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 5px solid; }
+        .pending { border-color: #ffc107; background-color: #fffbe6; }
+        .accepted { border-color: #28a745; background-color: #e6ffed; }
+        .rejected { border-color: #dc3545; background-color: #ffe6e6; }
+        .status-badge { display: inline-block; padding: 5px 10px; border-radius: 15px; font-weight: bold; font-size: 0.9em; margin-top: 5px; }
+        .pending-badge { background-color: #ffc107; color: #333; }
+        .accepted-badge { background-color: #28a745; color: white; }
+        .rejected-badge { background-color: #dc3545; color: white; }
+        .mt-3 { margin-top: 15px; }
+        .mt-4 { margin-top: 25px; }
+        .text-small { font-size: 0.85em; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">JobKingss 🌟</div>
+        <nav class="top-nav">
+            <a href="#dashboard" class="nav-link active" data-company="all">Semua Lowongan</a>
+            <a href="#" class="nav-link" data-company="tech">Tech Global Indonesia</a>
+            <a href="#" class="nav-link" data-company="creative">Creative Studio ID</a>
+            <a href="#" class="nav-link" data-company="startup">Startup Muda Jaya</a>
+        </nav>
+        <button id="login-btn" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Login Pelamar</button>
+    </header>
+
+    <div id="search-bar">
+        <input type="text" id="job-search-input" placeholder="Telusuri lowongan (contoh: engineer, marketing, surabaya)...">
+        <button id="search-button" class="btn btn-primary"><i class="fas fa-search"></i> Cari</button>
+    </div>
+    <div id="main-container">
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <img id="profile-pic" src="https://i.pravatar.cc/150?img=1" alt="Foto Profil" class="profile-avatar">
+                <h4 id="user-name">Guest Pelamar</h4>
+                <button id="toggle-sidebar-btn" class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" data-action="dashboard" class="sidebar-link active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" data-action="management" class="sidebar-link hidden-admin-link"><i class="fas fa-plus-circle"></i> Kelola Lowongan</a>
+                <a href="#" data-action="settings" class="sidebar-link"><i class="fas fa-cogs"></i> Pengaturan Akun</a>
+                <a href="#" data-action="profile" class="sidebar-link"><i class="fas fa-user-circle"></i> Ganti Profil & Foto</a>
+                <a href="#" data-action="applications" class="sidebar-link"><i class="fas fa-list-alt"></i> Status Lamaran</a>
+                <a href="#" data-action="logout" class="sidebar-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main id="content-area">
+            <h1>Selamat Datang di Portal JobKingss! 👋</h1>
+            <p>Temukan pekerjaan impian Anda. Gunakan navigasi di atas untuk melihat lowongan perusahaan.</p>
+
+            <section id="job-tech" class="job-listing" data-company="tech">
+                <div class="job-header">
+                    <h2>Lowongan: Software Engineer (Full-stack)</h2>
+                    <span class="company-tag">Tech Global Indonesia</span>
+                </div>
+                
+                <div class="job-details">
+                    <div class="poster-container">
+                        
+                    </div>
+                    
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                    
+                    <div class="requirements">
+                        <h3>Syarat & Kualifikasi</h3>
+                        <ul>
+                            <li>Pendidikan minimal S1 Teknik Informatika.</li>
+                            <li>Pengalaman minimal 2 tahun di MERN stack.</li>
+                            <li>Mampu bekerja dalam tim dan deadline ketat.</li>
+                        </ul>
+                    </div>
+
+                    <div class="application-actions">
+                        <h3>Aksi Lamaran</h3>
+                        <a href="#" class="btn btn-success" id="download-tech"><i class="fas fa-download"></i> Download Formulir</a>
+                        <button class="btn btn-warning" id="fill-tech" onclick="showForm('Tech Global Indonesia')"><i class="fas fa-edit"></i> Isi Formulir Online</button>
+                    </div>
+
+                    <div class="company-info">
+                        <h3>Alamat Perusahaan</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Jl. Teknologi No. 10, Kawasan Industri Digital, Jakarta Selatan. (Kode Pos: 12190)</p>
+                    </div>
+
+                    <div class="comment-section">
+                        <h3>💬 Komentar Pelamar</h3>
+                        <div class="comment-box">
+                            <p><strong>Budi S.</strong>: "Lowongannya sangat menarik, semoga bisa bergabung!"</p>
+                            <p><strong>Ani M.</strong>: "Apakah ada posisi untuk fresh graduate?"</p>
+                        </div>
+                        <textarea placeholder="Tambahkan komentar Anda..." rows="3"></textarea>
+                        <button class="btn btn-secondary">Kirim Komentar</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="job-creative" class="job-listing" data-company="creative">
+                <div class="job-header">
+                    <h2>Lowongan: Digital Marketing Specialist</h2>
+                    <span class="company-tag">Creative Studio ID</span>
+                </div>
+                <div class="job-details">
+                    <div class="poster-container">
+                        
+                    </div>
+                    
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                    
+                    <div class="requirements">
+                        <h3>Syarat & Kualifikasi</h3>
+                        <ul>
+                            <li>Pendidikan minimal D3 segala jurusan.</li>
+                            <li>Menguasai SEO/SEM dan media sosial.</li>
+                            <li>Portofolio kampanye digital yang sukses.</li>
+                        </ul>
+                    </div>
+
+                    <div class="application-actions">
+                        <h3>Aksi Lamaran</h3>
+                        <a href="#" class="btn btn-success" id="download-creative"><i class="fas fa-download"></i> Download Formulir</a>
+                        <button class="btn btn-warning" id="fill-creative" onclick="showForm('Creative Studio ID')"><i class="fas fa-edit"></i> Isi Formulir Online</button>
+                    </div>
+
+                    <div class="company-info">
+                        <h3>Alamat Perusahaan</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Jl. Seni Visual No. 5, Kota Kreatif, Bandung. (Kode Pos: 40111)</p>
+                    </div>
+                    
+                    <div class="comment-section">
+                        <h3>💬 Komentar Pelamar</h3>
+                        <div class="comment-box">
+                            <p><strong>Dito R.</strong>: "Lokasi di Bandung sangat strategis, tertarik!"</p>
+                        </div>
+                        <textarea placeholder="Tambahkan komentar Anda..." rows="3"></textarea>
+                        <button class="btn btn-secondary">Kirim Komentar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="job-startup" class="job-listing" data-company="startup">
+                <div class="job-header">
+                    <h2>Lowongan: UI/UX Designer</h2>
+                    <span class="company-tag">Startup Muda Jaya</span>
+                </div>
+                <div class="job-details">
+                    <div class="poster-container">
+                        
+                    </div>
+                    
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                    
+                    <div class="requirements">
+                        <h3>Syarat & Kualifikasi</h3>
+                        <ul>
+                            <li>Pendidikan minimal D3 Desain Komunikasi Visual.</li>
+                            <li>Mahir Figma, Adobe XD, dan prototyping.</li>
+                            <li>Memiliki pemahaman kuat tentang user-centered design.</li>
+                        </ul>
+                    </div>
+
+                    <div class="application-actions">
+                        <h3>Aksi Lamaran</h3>
+                        <a href="#" class="btn btn-success" id="download-startup"><i class="fas fa-download"></i> Download Formulir</a>
+                        <button class="btn btn-warning" id="fill-startup" onclick="showForm('Startup Muda Jaya')"><i class="fas fa-edit"></i> Isi Formulir Online</button>
+                    </div>
+
+                    <div class="company-info">
+                        <h3>Alamat Perusahaan</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Gedung Inovasi Lantai 8, Zona Bisnis Startup, Surabaya. (Kode Pos: 60231)</p>
+                    </div>
+                    
+                    <div class="comment-section">
+                        <h3>💬 Komentar Pelamar</h3>
+                        <div class="comment-box">
+                            <p><strong>Risa L.</strong>: "Senang melihat lowongan desain di Surabaya!"</p>
+                        </div>
+                        <textarea placeholder="Tambahkan komentar Anda..." rows="3"></textarea>
+                        <button class="btn btn-secondary">Kirim Komentar</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="online-form" class="hidden-section settings-page">
+                <h2>Isi Formulir Lamaran: <span id="form-title"></span></h2>
+                <form id="job-application-form">
+                    <label for="full-name">Nama Lengkap:</label>
+                    <input type="text" id="full-name" required>
+                    
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                    
+                    <label for="phone">Nomor Telepon:</label>
+                    <input type="tel" id="phone">
+                    
+                    <label for="cv-file">Upload CV/Portofolio (PDF, JPG, PNG Maks. 2MB):</label>
+                    <input type="file" id="cv-file" accept=".pdf, .jpg, .jpeg, .png" required>
+
+                    <button type="submit" class="btn btn-primary">Kirim Lamaran</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideForm()">Batal</button>
+                </form>
+            </section>
+
+            <section id="job-management-section" class="hidden-section settings-page">
+                <h2><i class="fas fa-plus-circle"></i> Tambah Lowongan Baru</h2>
+                <p>Gunakan formulir di bawah ini untuk mengunggah lowongan pekerjaan baru ke portal.</p>
+                <form id="add-job-form">
+                    <label for="job-title">Judul Pekerjaan:</label>
+                    <input type="text" id="job-title" placeholder="Contoh: Senior Data Scientist" required>
+                    
+                    <label for="company-name">Nama Perusahaan:</label>
+                    <select id="company-name" required>
+                        <option value="">-- Pilih Perusahaan --</option>
+                        <option value="tech">Tech Global Indonesia</option>
+                        <option value="creative">Creative Studio ID</option>
+                        <option value="startup">Startup Muda Jaya</option>
+                    </select>
+                    
+                    <label for="job-requirements">Syarat & Kualifikasi (pisahkan dengan baris baru):</label>
+                    <textarea id="job-requirements" rows="5" placeholder="Contoh:&#10;- Min. S1 Teknik&#10;- Mahir Python" required></textarea>
+                    
+                    <label for="company-address">Alamat Perusahaan & Kode Pos:</label>
+                    <input type="text" id="company-address" placeholder="Contoh: Jl. Sudirman No. 1, Jakarta. (Kode Pos: 10210)" required>
+                    
+                    <button type="submit" class="btn btn-primary mt-3"><i class="fas fa-upload"></i> Unggah Lowongan</button>
+                </form>
+            </section>
+            <section id="settings-section" class="hidden-section settings-page">
+                <h2><i class="fas fa-cogs"></i> Pengaturan Akun</h2>
+                <p>Kelola keamanan dan preferensi akun Anda di sini.</p>
+                <form id="account-settings-form">
+                    <h3>Ganti Password</h3>
+                    <label for="old-password">Password Lama:</label>
+                    <input type="password" id="old-password" required>
+                    
+                    <label for="new-password">Password Baru:</label>
+                    <input type="password" id="new-password" required>
+                    
+                    <label for="confirm-password">Konfirmasi Password Baru:</label>
+                    <input type="password" id="confirm-password" required>
+                    
+                    <button type="submit" class="btn btn-primary mt-3"><i class="fas fa-key"></i> Simpan Password</button>
+                </form>
+                
+                <h3 class="mt-4">Notifikasi Email</h3>
+                <div class="form-check">
+                    <input type="checkbox" id="notif-job" checked>
+                    <label for="notif-job">Dapatkan notifikasi lowongan terbaru.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="notif-status">
+                    <label for="notif-status">Dapatkan pembaruan status lamaran.</label>
+                </div>
+            </section>
+            
+            <section id="profile-section" class="hidden-section settings-page">
+                <h2><i class="fas fa-user-circle"></i> Ganti Profil & Foto</h2>
+                <div class="profile-editor">
+                    <div class="profile-avatar-large">
+                        <img id="edit-profile-pic" src="https://i.pravatar.cc/150?img=1" alt="Foto Profil Saat Ini">
+                        <button class="btn btn-warning mt-2"><i class="fas fa-camera"></i> Ganti Foto Profil</button>
+                        <p class="text-small">File maks. 1MB. (Simulasi)</p>
+                    </div>
+
+                    <form id="profile-edit-form">
+                        <label for="edit-name">Nama Lengkap:</label>
+                        <input type="text" id="edit-name" value="Test Pelamar" required>
+                        
+                        <label for="edit-bio">Bio Singkat:</label>
+                        <textarea id="edit-bio" rows="3">Saya seorang full-stack developer yang bersemangat mencari tantangan baru.</textarea>
+                        
+                        <button type="submit" class="btn btn-success mt-3"><i class="fas fa-save"></i> Simpan Perubahan Profil</button>
+                    </form>
+                </div>
+            </section>
+            
+            <section id="applications-section" class="hidden-section settings-page">
+                <h2><i class="fas fa-list-alt"></i> Status Lamaran</h2>
+                <div class="application-status-card pending">
+                    <h4>Software Engineer (Tech Global Indonesia)</h4>
+                    <span class="status-badge pending-badge"><i class="fas fa-clock"></i> Menunggu Review</span>
+                    <p class="date">Dikirim: 18 Nov 2025</p>
+                </div>
+                   <div class="application-status-card rejected">
+                    <h4>Digital Marketing Specialist (Creative Studio ID)</h4>
+                    <span class="status-badge rejected-badge"><i class="fas fa-times-circle"></i> Ditolak</span>
+                    <p class="date">Diperbarui: 15 Nov 2025</p>
+                </div>
+                <div class="application-status-card accepted">
+                    <h4>UI/UX Designer (Startup Muda Jaya)</h4>
+                    <span class="status-badge accepted-badge"><i class="fas fa-check-circle"></i> Lolos Tahap Awal</span>
+                    <p class="date">Diperbarui: 10 Nov 2025</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Akses Pelamar</h2>
+            <form id="login-form">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" required>
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" required>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="mt-2">Simulasi login: Gunakan email **test@job.com** dan password **123** untuk Pelamar, atau **admin@job.com** dan **123** untuk **Admin**.</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
